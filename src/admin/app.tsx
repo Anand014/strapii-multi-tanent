@@ -1,22 +1,11 @@
-import type { StrapiApp } from '@strapi/strapi/admin';
+import type { StrapiApp } from "@strapi/strapi/admin";
 
 export default {
   config: {
     locales: [],
   },
   bootstrap(app: StrapiApp) {
-    app.addSettingsLink('global', {
-      id: 'user-groups',
-      to: '/settings/user-groups',
-      intlLabel: {
-        id: 'user-groups.settings.link',
-        defaultMessage: 'User groups',
-      },
-      Component: () =>
-        import(
-          /* webpackChunkName: "user-groups-settings-page" */ './pages/UserGroups'
-        ),
-      permissions: [],
-    });
+    // User Groups link disabled until new group schema + admin-user-groups API exist. Re-add in docs/RESTORE_GROUPS.md.
+    // app.addSettingsLink('global', { id: 'user-groups', to: '/settings/user-groups', ... });
   },
 };

@@ -16,6 +16,8 @@ export interface SeedDocument {
 export interface SeedGroupConfig {
   name: string;
   description?: string;
+  /** Admin role names for this BU (used to seed Group.roleNames at bootstrap). */
+  roleNames?: string[];
   documentTypes: SeedDocumentType[];
   documents: SeedDocument[];
 }
@@ -24,6 +26,7 @@ export const SEED_GROUPS: SeedGroupConfig[] = [
   {
     name: "TFB",
     description: "TFB group",
+    roleNames: ["BU-TFB", "Admin-TFB", "Editor-TFB"],
     documentTypes: [
       { name: "Use Case", description: "" },
       { name: "Authentication", description: "" },
@@ -37,6 +40,7 @@ export const SEED_GROUPS: SeedGroupConfig[] = [
   {
     name: "Wholesale",
     description: "Wholesale group",
+    roleNames: ["BU-Wholesale", "Admin-Wholesale", "Editor-wholesale", "BU-WHOLESALE"],
     documentTypes: [
       { name: "Content 1", description: "" },
       { name: "Content 2", description: "" },

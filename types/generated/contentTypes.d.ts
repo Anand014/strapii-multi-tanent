@@ -439,7 +439,6 @@ export interface AdminUser extends Struct.CollectionTypeSchema {
       Schema.Attribute.SetMinMaxLength<{
         minLength: 1;
       }>;
-    groups: Schema.Attribute.Relation<'manyToMany', 'api::group.group'>;
     isActive: Schema.Attribute.Boolean &
       Schema.Attribute.Private &
       Schema.Attribute.DefaultTo<false>;
@@ -468,95 +467,6 @@ export interface AdminUser extends Struct.CollectionTypeSchema {
   };
 }
 
-export interface ApiAdminUserGroupsAdminUserGroups
-  extends Struct.SingleTypeSchema {
-  collectionName: 'admin_user_groups_settings';
-  info: {
-    displayName: 'Admin user groups (placeholder)';
-    pluralName: 'admin-user-groups-settings';
-    singularName: 'admin-user-groups';
-  };
-  options: {
-    draftAndPublish: false;
-  };
-  attributes: {
-    createdAt: Schema.Attribute.DateTime;
-    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::admin-user-groups.admin-user-groups'
-    > &
-      Schema.Attribute.Private;
-    placeholder: Schema.Attribute.String;
-    publishedAt: Schema.Attribute.DateTime;
-    updatedAt: Schema.Attribute.DateTime;
-    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-  };
-}
-
-export interface ApiDocTypeDocType extends Struct.CollectionTypeSchema {
-  collectionName: 'doc_types';
-  info: {
-    displayName: 'Document Type';
-    pluralName: 'doc-types';
-    singularName: 'doc-type';
-  };
-  options: {
-    draftAndPublish: true;
-  };
-  attributes: {
-    createdAt: Schema.Attribute.DateTime;
-    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    description: Schema.Attribute.Text;
-    groups: Schema.Attribute.Relation<'manyToMany', 'api::group.group'>;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::doc-type.doc-type'
-    > &
-      Schema.Attribute.Private;
-    name: Schema.Attribute.String &
-      Schema.Attribute.Required &
-      Schema.Attribute.Unique;
-    publishedAt: Schema.Attribute.DateTime;
-    updatedAt: Schema.Attribute.DateTime;
-    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-  };
-}
-
-export interface ApiDocDoc extends Struct.CollectionTypeSchema {
-  collectionName: 'docs';
-  info: {
-    displayName: 'Document';
-    pluralName: 'docs';
-    singularName: 'doc';
-  };
-  options: {
-    draftAndPublish: true;
-  };
-  attributes: {
-    body: Schema.Attribute.Text;
-    createdAt: Schema.Attribute.DateTime;
-    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    docType: Schema.Attribute.Relation<'manyToOne', 'api::doc-type.doc-type'>;
-    groups: Schema.Attribute.Relation<'manyToMany', 'api::group.group'>;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<'oneToMany', 'api::doc.doc'> &
-      Schema.Attribute.Private;
-    publishedAt: Schema.Attribute.DateTime;
-    title: Schema.Attribute.String & Schema.Attribute.Required;
-    updatedAt: Schema.Attribute.DateTime;
-    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-  };
-}
-
 export interface ApiGroupGroup extends Struct.CollectionTypeSchema {
   collectionName: 'groups';
   info: {
@@ -567,8 +477,12 @@ export interface ApiGroupGroup extends Struct.CollectionTypeSchema {
   options: {
     draftAndPublish: false;
   };
+  pluginOptions: {
+    'content-manager': {
+      mainField: 'name';
+    };
+  };
   attributes: {
-    adminUsers: Schema.Attribute.Relation<'manyToMany', 'admin::user'>;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -576,17 +490,103 @@ export interface ApiGroupGroup extends Struct.CollectionTypeSchema {
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<'oneToMany', 'api::group.group'> &
       Schema.Attribute.Private;
-    name: Schema.Attribute.String &
-      Schema.Attribute.Required &
-      Schema.Attribute.Unique;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    publishedAt: Schema.Attribute.DateTime;
+    roleNames: Schema.Attribute.JSON;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiTfbDocumentTfbDocument extends Struct.CollectionTypeSchema {
+  collectionName: 'tfb_documents';
+  info: {
+    displayName: 'TFB Document';
+    pluralName: 'tfb-documents';
+    singularName: 'tfb-document';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::tfb-document.tfb-document'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    TestField: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiTfbWholesaleDocTfbWholesaleDoc
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'tfb_wholesale_docs';
+  info: {
+    displayName: 'TFB_Wholesale Doc';
+    pluralName: 'tfb-wholesale-docs';
+    singularName: 'tfb-wholesale-doc';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  pluginOptions: {
+    'multi-group-filter': {
+      enabled: true;
+    };
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::tfb-wholesale-doc.tfb-wholesale-doc'
+    > &
+      Schema.Attribute.Private;
+    Name: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    users: Schema.Attribute.Relation<
-      'manyToMany',
-      'plugin::users-permissions.user'
-    >;
+  };
+}
+
+export interface ApiWholesaleDocWholesaleDoc
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'wholesale_docs';
+  info: {
+    displayName: 'Wholesale Doc';
+    pluralName: 'wholesale-docs';
+    singularName: 'wholesale-doc';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::wholesale-doc.wholesale-doc'
+    > &
+      Schema.Attribute.Private;
+    Num: Schema.Attribute.Integer;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
   };
 }
 
@@ -1055,7 +1055,6 @@ export interface PluginUsersPermissionsUser
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    groups: Schema.Attribute.Relation<'manyToMany', 'api::group.group'>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -1081,10 +1080,10 @@ declare module '@strapi/strapi' {
       'admin::transfer-token': AdminTransferToken;
       'admin::transfer-token-permission': AdminTransferTokenPermission;
       'admin::user': AdminUser;
-      'api::admin-user-groups.admin-user-groups': ApiAdminUserGroupsAdminUserGroups;
-      'api::doc-type.doc-type': ApiDocTypeDocType;
-      'api::doc.doc': ApiDocDoc;
       'api::group.group': ApiGroupGroup;
+      'api::tfb-document.tfb-document': ApiTfbDocumentTfbDocument;
+      'api::tfb-wholesale-doc.tfb-wholesale-doc': ApiTfbWholesaleDocTfbWholesaleDoc;
+      'api::wholesale-doc.wholesale-doc': ApiWholesaleDocWholesaleDoc;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;
       'plugin::i18n.locale': PluginI18NLocale;

@@ -1,0 +1,18 @@
+{
+  "kind": "collectionType",
+  "collectionName": "wholesale_docs",
+  "info": {
+    "singularName": "wholesale-doc",
+    "pluralName": "wholesale-docs",
+    "displayName": "Wholesale Doc"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "Num": {
+      "type": "integer"
+    }
+  }
+}

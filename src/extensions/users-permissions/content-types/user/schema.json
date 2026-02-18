@@ -15,12 +15,5 @@
       "visible": true
     }
   },
-  "attributes": {
-    "groups": {
-      "type": "relation",
-      "relation": "manyToMany",
-      "target": "api::group.group",
-      "inversedBy": "users"
-    }
-  }
+  "attributes": {}
 }

@@ -6,30 +6,14 @@
     "pluralName": "groups",
     "displayName": "Group"
   },
-  "options": {
-    "draftAndPublish": false
-  },
-  "pluginOptions": {},
+  "options": { "draftAndPublish": false },
+  "pluginOptions": { "content-manager": { "mainField": "name" } },
   "attributes": {
-    "name": {
-      "type": "string",
-      "required": true,
-      "unique": true
-    },
-    "description": {
-      "type": "text"
-    },
-    "users": {
-      "type": "relation",
-      "relation": "manyToMany",
-      "target": "plugin::users-permissions.user",
-      "mappedBy": "groups"
-    },
-    "adminUsers": {
-      "type": "relation",
-      "relation": "manyToMany",
-      "target": "admin::user",
-      "mappedBy": "groups"
+    "name": { "type": "string", "required": true },
+    "description": { "type": "text" },
+    "roleNames": {
+      "type": "json",
+      "description": "Admin role names that belong to this BU (for multi-group filtering). Example: [\"BU-TFB\", \"Admin-TFB\", \"Editor-TFB\"]"
     }
   }
 }

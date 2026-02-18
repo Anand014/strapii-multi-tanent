@@ -1,0 +1,18 @@
+{
+  "kind": "collectionType",
+  "collectionName": "tfb_documents",
+  "info": {
+    "singularName": "tfb-document",
+    "pluralName": "tfb-documents",
+    "displayName": "TFB Document"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "TestField": {
+      "type": "string"
+    }
+  }
+}

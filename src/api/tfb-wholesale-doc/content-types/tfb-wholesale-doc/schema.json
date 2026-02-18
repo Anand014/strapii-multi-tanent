@@ -1,0 +1,22 @@
+{
+  "kind": "collectionType",
+  "collectionName": "tfb_wholesale_docs",
+  "info": {
+    "singularName": "tfb-wholesale-doc",
+    "pluralName": "tfb-wholesale-docs",
+    "displayName": "TFB_Wholesale Doc"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {
+    "multi-group-filter": {
+      "enabled": true
+    }
+  },
+  "attributes": {
+    "Name": {
+      "type": "string"
+    }
+  }
+}
