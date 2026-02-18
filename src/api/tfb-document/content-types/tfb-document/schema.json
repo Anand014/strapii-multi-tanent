@@ -13,6 +13,9 @@
   "attributes": {
     "TestField": {
       "type": "string"
+    },
+    "Description": {
+      "type": "text"
     }
   }
 }
